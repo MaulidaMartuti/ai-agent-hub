@@ -47,12 +47,17 @@ Purwarupa arsitektur **Centralized Internal AI Agent** berbasis Python yang mene
 
 ```text
 ai-agent-hub/
-├── brain_server.py      # Server pusat (FastAPI, Gemini, Tools, RBAC, Audit Log)
-├── web_app.py           # Aplikasi web interaktif & dashboard admin (Streamlit)
-├── telegram_bridge.py   # Penghubung bot Telegram ke server pusat
-├── .env                 # Menyimpan API Key & Token (tidak di-upload ke GitHub)
-├── .gitignore           # Daftar file yang diabaikan Git
-└── README.md            # Dokumentasi proyek
+├── assets/                  # Dokumentasi tangkapan layar aplikasi
+│   ├── demo-tools.png
+│   ├── demo-rbac-denied.png
+│   └── demo-audit-log.png
+├── brain_server.py          # Server pusat (FastAPI, Gemini, Tools, RBAC, Audit Log)
+├── web_app.py               # Aplikasi web interaktif & dashboard admin (Streamlit)
+├── telegram_bridge.py       # Penghubung bot Telegram ke server pusat
+├── .env                     # Menyimpan API Key & Token (tidak di-upload ke GitHub)
+├── .env.example             # Contoh format environment variable
+├── .gitignore               # Daftar file yang diabaikan Git
+└── README.md                # Dokumentasi proyek
 ```
 
 ---
@@ -72,7 +77,7 @@ pip install fastapi uvicorn google-genai streamlit requests python-dotenv python
 ```
 
 ### 3. Konfigurasi Environment Variable
-Buat file `.env` di folder utama proyek dan isi dengan kredensial milikmu:
+Salin file `.env.example` menjadi `.env` di folder utama proyek dan isi dengan kredensial milikmu:
 
 ```env
 GEMINI_API_KEY=masukkan_api_key_gemini_kamu
@@ -99,12 +104,19 @@ Buka 3 terminal terpisah di dalam folder proyek:
 
 ## 🧪 Skenario Pengujian (Demo)
 
-1. **Uji Pemanggilan Tools:**
-   - Kirim pesan: *"Berapa sisa cuti Siti?"*
-   - Kirim pesan: *"Hitung budget acara untuk 50 orang, per orang Rp75000"*
-2. **Uji Hak Akses & Audit Log:**
-   - Pilih akun **Staff (Siti)** di *sidebar* web, buka tab **Audit Log**, dan klik **Muat Ulang Log** $\rightarrow$ akses akan ditolak (`403 Forbidden`).
-   - Ganti ke akun **Admin (Budi)**, lalu muat ulang log $\rightarrow$ seluruh riwayat percakapan dari Web App dan Telegram akan tampil dalam satu tabel.
+### 1. Uji Pemanggilan Tools
+AI otomatis mengenali maksud pertanyaan pengguna dan menjalankan fungsi Python (`cek_sisa_cuti` & `hitung_budget_acara`) untuk memberikan jawaban akurat:
+
+![Uji Pemanggilan Tools](assets/demo-tools.png)
+
+### 2. Uji Hak Akses & Audit Log
+* **Akses Ditolak untuk Staff:** Saat akun **Staff (Siti)** mencoba membuka tab *Audit Log*, sistem menolak permintaan (`403 Forbidden`):
+
+![Akses Ditolak untuk Staff](assets/demo-rbac-denied.png)
+
+* **Dashboard Audit Log Admin:** Saat berganti ke akun **Admin (Budi)**, seluruh riwayat percakapan lintas kanal (**Web App** maupun **Telegram**) tampil terpusat dalam satu tabel:
+
+![Audit Log Admin Multi-Kanal](assets/demo-audit-log.png)
 
 ---
 
