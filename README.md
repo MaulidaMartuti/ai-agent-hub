@@ -49,6 +49,7 @@ Purwarupa arsitektur **Centralized Internal AI Agent** berbasis Python yang mene
 ai-agent-hub/
 ├── assets/                  # Dokumentasi tangkapan layar aplikasi
 │   ├── demo-tools.png
+│   ├── demo-telegram.png
 │   ├── demo-rbac-denied.png
 │   └── demo-audit-log.png
 ├── brain_server.py          # Server pusat (FastAPI, Gemini, Tools, RBAC, Audit Log)
@@ -104,12 +105,17 @@ Buka 3 terminal terpisah di dalam folder proyek:
 
 ## 🧪 Skenario Pengujian (Demo)
 
-### 1. Uji Pemanggilan Tools
+### 1. Uji Pemanggilan Tools (Web App)
 AI otomatis mengenali maksud pertanyaan pengguna dan menjalankan fungsi Python (`cek_sisa_cuti` & `hitung_budget_acara`) untuk memberikan jawaban akurat:
 
 ![Uji Pemanggilan Tools](assets/demo-tools.png)
 
-### 2. Uji Hak Akses & Audit Log
+### 2. Uji Kanal Kedua (Telegram Bridge)
+Pengguna dapat berinteraksi langsung melalui Telegram dan mendapatkan balasan dari server otak AI yang sama tanpa perlu membuka aplikasi web:
+
+![Uji Kanal Telegram](assets/demo-telegram.png)
+
+### 3. Uji Hak Akses & Audit Log
 * **Akses Ditolak untuk Staff:** Saat akun **Staff (Siti)** mencoba membuka tab *Audit Log*, sistem menolak permintaan (`403 Forbidden`):
 
 ![Akses Ditolak untuk Staff](assets/demo-rbac-denied.png)
